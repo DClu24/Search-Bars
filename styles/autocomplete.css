@@ -1,0 +1,143 @@
+.search-section {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.suggestions-box {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 2px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    max-height: 300px;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    display: none;
+    z-index: 1000;
+}
+
+.suggestions-box.active {
+    display: block;
+}
+
+.suggestion-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s ease;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-item:hover,
+.suggestion-item.highlighted {
+    background: var(--background);
+}
+
+.suggestion-item .match {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.no-suggestions {
+    padding: 1rem;
+    text-align: center;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.word-lists {
+    margin-top: 2rem;
+}
+
+.word-list-section {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.word-list-section h3 {
+    width: 100%;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.trie-visual {
+    min-height: 300px;
+    background: var(--background);
+    border-radius: 8px;
+    padding: 2rem;
+    overflow-x: auto;
+}
+
+.placeholder-text {
+    text-align: center;
+    color: var(--text-secondary);
+    font-style: italic;
+    padding: 3rem;
+}
+
+.trie-node {
+    display: inline-block;
+    margin: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: white;
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    font-weight: 600;
+    position: relative;
+}
+
+.trie-node.word-end {
+    background: var(--primary-color);
+    color: white;
+}
+
+.trie-level {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+}
+
+.trie-connection {
+    width: 2px;
+    height: 20px;
+    background: var(--border-color);
+    margin: 0 auto;
+}
+
+.trie-branch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 0.5rem;
+}
+
+.trie-children {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.suggestion-item {
+    animation: fadeIn 0.2s ease;
+}

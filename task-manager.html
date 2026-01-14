@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Priority Manager - Min/Max Heap</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/task-manager.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="back-link">← Back to Home</a>
+            <h1>✅ Task Priority Manager</h1>
+            <p class="subtitle">Using Min/Max Heap for Efficient Priority Management</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="info-box">
+            <h3>How it works</h3>
+            <p>A <strong>Heap</strong> is a complete binary tree where each parent node has a priority greater (max heap) or smaller (min heap) than its children. 
+            This structure ensures the highest/lowest priority element is always at the root, making it perfect for priority queues! 
+            Operations like insert and extract maintain O(log n) complexity.</p>
+        </div>
+
+        <div class="demo-container">
+            <h2>Add New Task</h2>
+            <div class="task-form">
+                <div class="input-group">
+                    <label for="taskName">Task Name:</label>
+                    <input type="text" id="taskName" placeholder="Enter task description">
+                </div>
+                <div class="input-group">
+                    <label for="taskPriority">Priority Level:</label>
+                    <select id="taskPriority">
+                        <option value="5">🔴 Critical (5)</option>
+                        <option value="4">🟠 High (4)</option>
+                        <option value="3" selected>🟡 Medium (3)</option>
+                        <option value="2">🔵 Low (2)</option>
+                        <option value="1">⚪ Very Low (1)</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="addTask()">Add Task</button>
+            </div>
+        </div>
+
+        <div class="demo-container">
+            <div class="manager-header">
+                <h2>Task Queue</h2>
+                <div class="heap-toggle">
+                    <label>
+                        <input type="radio" name="heapType" value="max" checked onchange="changeHeapType()">
+                        Max Heap (Highest First)
+                    </label>
+                    <label>
+                        <input type="radio" name="heapType" value="min" onchange="changeHeapType()">
+                        Min Heap (Lowest First)
+                    </label>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total Tasks</span>
+                    <span class="stat-value" id="totalTasks">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Next Priority</span>
+                    <span class="stat-value" id="nextPriority">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Completed</span>
+                    <span class="stat-value" id="completedCount">0</span>
+                </div>
+            </div>
+
+            <div class="next-task" id="nextTask">
+                <p class="placeholder-text">Add tasks to see them prioritized!</p>
+            </div>
+
+            <button class="btn btn-secondary" id="completeBtn" onclick="completeTask()" disabled>
+                Complete Top Task
+            </button>
+
+            <div class="task-list" id="taskList"></div>
+
+            <button class="btn btn-danger" onclick="clearAllTasks()">Clear All Tasks</button>
+        </div>
+
+        <div class="demo-container">
+            <h2>Heap Visualization</h2>
+            <div id="heapVisualization" class="heap-visual">
+                <p class="placeholder-text">Add tasks to see the heap structure</p>
+            </div>
+        </div>
+
+        <div class="demo-container">
+            <h2>Completed Tasks</h2>
+            <div id="completedList" class="completed-list">
+                <p class="placeholder-text">No tasks completed yet</p>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>Real-World Applications</h3>
+            <ul>
+                <li><strong>Operating Systems:</strong> Process scheduling based on priority</li>
+                <li><strong>Emergency Rooms:</strong> Patient triage system</li>
+                <li><strong>Network Routers:</strong> Packet priority management</li>
+                <li><strong>Job Schedulers:</strong> Task execution order in computing systems</li>
+            </ul>
+        </div>
+
+        <div class="info-box">
+            <h3>Heap Operations Complexity</h3>
+            <ul>
+                <li><strong>Insert:</strong> O(log n) - Add element and bubble up</li>
+                <li><strong>Extract Max/Min:</strong> O(log n) - Remove root and heapify down</li>
+                <li><strong>Peek:</strong> O(1) - View top element without removal</li>
+                <li><strong>Heapify:</strong> O(n) - Build heap from array</li>
+            </ul>
+        </div>
+    </main>
+
+    <script src="scripts/task-manager.js"></script>
+</body>
+</html>

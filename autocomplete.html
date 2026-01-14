@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autocomplete Search Bar - Trie Data Structure</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/autocomplete.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="back-link">← Back to Home</a>
+            <h1>🔍 Autocomplete Search Bar</h1>
+            <p class="subtitle">Using Trie Data Structure for Fast Prefix Matching</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="info-box">
+            <h3>How it works</h3>
+            <p>A <strong>Trie</strong> (prefix tree) stores words character by character, allowing instant prefix matching. 
+            Each node represents a character, and paths from root to leaf form complete words. 
+            This makes autocomplete extremely fast - O(m) where m is the length of the prefix!</p>
+        </div>
+
+        <div class="demo-container">
+            <div class="search-section">
+                <div class="input-group">
+                    <label for="searchInput">Search for products, cities, or programming terms:</label>
+                    <input type="text" id="searchInput" placeholder="Type to see suggestions..." autocomplete="off">
+                </div>
+                <div id="suggestionsBox" class="suggestions-box"></div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Words in Trie</span>
+                    <span class="stat-value" id="wordCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Search Time</span>
+                    <span class="stat-value" id="searchTime">0ms</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Suggestions Found</span>
+                    <span class="stat-value" id="suggestionCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-container">
+            <h2>Manage Dictionary</h2>
+            <div class="controls">
+                <div class="input-group">
+                    <label for="newWord">Add a word:</label>
+                    <input type="text" id="newWord" placeholder="Enter a word">
+                </div>
+                <button class="btn btn-primary" onclick="addWord()">Add Word</button>
+                <button class="btn btn-secondary" onclick="loadSampleData()">Load Sample Data</button>
+                <button class="btn btn-danger" onclick="clearTrie()">Clear All</button>
+            </div>
+            
+            <div class="word-lists">
+                <div class="word-list-section">
+                    <h3>Sample Datasets</h3>
+                    <button class="btn btn-secondary" onclick="loadDataset('products')">Products</button>
+                    <button class="btn btn-secondary" onclick="loadDataset('cities')">Cities</button>
+                    <button class="btn btn-secondary" onclick="loadDataset('programming')">Programming Terms</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-container">
+            <h2>Trie Visualization</h2>
+            <div id="trieVisualization" class="trie-visual">
+                <p class="placeholder-text">Start typing or add words to see the Trie structure</p>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>Time Complexity</h3>
+            <ul>
+                <li><strong>Insert:</strong> O(m) where m is the length of the word</li>
+                <li><strong>Search:</strong> O(m) where m is the length of the prefix</li>
+                <li><strong>Autocomplete:</strong> O(m + n) where n is the number of suggestions</li>
+                <li><strong>Space:</strong> O(ALPHABET_SIZE * N * M) where N is number of words</li>
+            </ul>
+        </div>
+    </main>
+
+    <script src="scripts/autocomplete.js"></script>
+</body>
+</html>

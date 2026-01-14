@@ -1,0 +1,248 @@
+.network-visual {
+    min-height: 400px;
+    background: var(--background);
+    border-radius: 8px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.person-node {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid var(--primary-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+}
+
+.person-node:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-lg);
+    z-index: 10;
+}
+
+.person-node.selected {
+    border-color: #10B981;
+    border-width: 4px;
+    background: #D1FAE5;
+}
+
+.person-node.recommended {
+    border-color: #F59E0B;
+    background: #FEF3C7;
+}
+
+.person-avatar {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.person-name {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: center;
+    max-width: 70px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.connection-line {
+    position: absolute;
+    height: 2px;
+    background: var(--border-color);
+    transform-origin: left center;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.connection-line.highlighted {
+    background: #10B981;
+    height: 3px;
+    z-index: 5;
+}
+
+.algorithm-selector {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background: var(--background);
+    border-radius: 8px;
+}
+
+.algorithm-selector label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.recommendations {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    min-height: 100px;
+}
+
+.recommendation-card {
+    background: white;
+    border: 2px solid var(--warning-color);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.recommendation-card .avatar {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.recommendation-card .name {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.recommendation-card .reason {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.mutual-friends {
+    font-size: 0.75rem;
+    color: var(--warning-color);
+    font-weight: 600;
+    margin-top: 0.5rem;
+}
+
+.path-result {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: var(--background);
+    border-radius: 8px;
+    min-height: 100px;
+}
+
+.path-chain {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.path-person {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.path-person-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+}
+
+.path-person-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    max-width: 80px;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.path-arrow {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.path-info {
+    text-align: center;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--border-color);
+}
+
+.path-info strong {
+    color: var(--primary-color);
+}
+
+.no-path {
+    text-align: center;
+    color: var(--text-secondary);
+    font-style: italic;
+    padding: 2rem;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.person-node.selected {
+    animation: pulse 2s infinite;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.recommendation-card {
+    animation: fadeIn 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .person-node {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .person-avatar {
+        font-size: 1.2rem;
+    }
+    
+    .person-name {
+        font-size: 0.65rem;
+    }
+    
+    .recommendations {
+        grid-template-columns: 1fr;
+    }
+}

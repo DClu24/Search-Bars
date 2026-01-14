@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Pathfinding - A* Algorithm</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/pathfinding.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="back-link">← Back to Home</a>
+            <h1>🗺️ Route Pathfinding</h1>
+            <p class="subtitle">Watch A* Algorithm Find the Shortest Path</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="info-box">
+            <h3>How it works</h3>
+            <p>The <strong>A* algorithm</strong> finds the shortest path between two points by using a heuristic function. 
+            It explores nodes with the lowest f(n) = g(n) + h(n), where g(n) is the cost from start and h(n) is the estimated cost to goal. 
+            This makes it both complete and optimal for pathfinding!</p>
+        </div>
+
+        <div class="demo-container">
+            <div class="controls">
+                <button class="btn btn-primary" onclick="startPathfinding()">Find Path</button>
+                <button class="btn btn-secondary" onclick="clearPath()">Clear Path</button>
+                <button class="btn btn-danger" onclick="resetGrid()">Reset Grid</button>
+                <div class="speed-control">
+                    <label for="speedSlider">Animation Speed:</label>
+                    <input type="range" id="speedSlider" min="1" max="100" value="50">
+                    <span id="speedLabel">Medium</span>
+                </div>
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-box start"></div>
+                    <span>Start (Click to place)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box end"></div>
+                    <span>End (Click to place)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box wall"></div>
+                    <span>Wall (Click & Drag)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box visited"></div>
+                    <span>Visited</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-box path"></div>
+                    <span>Final Path</span>
+                </div>
+            </div>
+
+            <div id="grid" class="grid"></div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Nodes Explored</span>
+                    <span class="stat-value" id="nodesExplored">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Path Length</span>
+                    <span class="stat-value" id="pathLength">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Execution Time</span>
+                    <span class="stat-value" id="executionTime">0ms</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-container">
+            <h2>Maze Presets</h2>
+            <div class="controls">
+                <button class="btn btn-secondary" onclick="generateMaze('random')">Random Walls</button>
+                <button class="btn btn-secondary" onclick="generateMaze('vertical')">Vertical Maze</button>
+                <button class="btn btn-secondary" onclick="generateMaze('horizontal')">Horizontal Maze</button>
+                <button class="btn btn-secondary" onclick="generateMaze('spiral')">Spiral Maze</button>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>Instructions</h3>
+            <ol>
+                <li>Click on the grid to place the <strong>Start</strong> point (green)</li>
+                <li>Click again to place the <strong>End</strong> point (red)</li>
+                <li>Click and drag to draw <strong>Walls</strong> (obstacles)</li>
+                <li>Click "Find Path" to watch A* algorithm in action!</li>
+                <li>Try different maze patterns to see how the algorithm adapts</li>
+            </ol>
+        </div>
+
+        <div class="info-box">
+            <h3>Algorithm Complexity</h3>
+            <ul>
+                <li><strong>Time Complexity:</strong> O(b^d) where b is branching factor, d is depth</li>
+                <li><strong>Space Complexity:</strong> O(b^d) for storing nodes in open set</li>
+                <li><strong>Optimality:</strong> Guaranteed to find shortest path with admissible heuristic</li>
+                <li><strong>Heuristic:</strong> Manhattan distance (perfect for grid-based movement)</li>
+            </ul>
+        </div>
+    </main>
+
+    <script src="scripts/pathfinding.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friend Recommendations - Graph BFS/DFS</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/friend-recommendations.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="back-link">← Back to Home</a>
+            <h1>👥 Friend Recommendations</h1>
+            <p class="subtitle">Using Graph Traversal (BFS/DFS) for Social Connections</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="info-box">
+            <h3>How it works</h3>
+            <p>A <strong>Graph</strong> represents connections between people (nodes) through friendships (edges). 
+            <strong>BFS (Breadth-First Search)</strong> explores layer by layer, perfect for finding "friends of friends" by degree of separation. 
+            <strong>DFS (Depth-First Search)</strong> explores as far as possible along each branch, useful for finding connection paths!</p>
+        </div>
+
+        <div class="demo-container">
+            <h2>Add Person</h2>
+            <div class="controls">
+                <div class="input-group">
+                    <label for="personName">Name:</label>
+                    <input type="text" id="personName" placeholder="Enter person's name">
+                </div>
+                <button class="btn btn-primary" onclick="addPerson()">Add Person</button>
+                <button class="btn btn-secondary" onclick="loadSampleNetwork()">Load Sample Network</button>
+                <button class="btn btn-danger" onclick="clearNetwork()">Clear Network</button>
+            </div>
+        </div>
+
+        <div class="demo-container">
+            <h2>Social Network</h2>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-label">Total People</span>
+                    <span class="stat-value" id="totalPeople">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Total Friendships</span>
+                    <span class="stat-value" id="totalConnections">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Selected Person</span>
+                    <span class="stat-value" id="selectedPerson">None</span>
+                </div>
+            </div>
+
+            <div id="networkVisualization" class="network-visual">
+                <p class="placeholder-text">Add people to build your social network</p>
+            </div>
+        </div>
+
+        <div class="demo-container">
+            <h2>Friend Recommendations</h2>
+            <div class="algorithm-selector">
+                <label>
+                    <input type="radio" name="algorithm" value="bfs" checked>
+                    BFS (Breadth-First Search)
+                </label>
+                <label>
+                    <input type="radio" name="algorithm" value="dfs">
+                    DFS (Depth-First Search)
+                </label>
+            </div>
+
+            <div id="recommendations" class="recommendations">
+                <p class="placeholder-text">Select a person from the network to see recommendations</p>
+            </div>
+        </div>
+
+        <div class="demo-container">
+            <h2>Connection Path</h2>
+            <div class="controls">
+                <div class="input-group">
+                    <label for="person1">From:</label>
+                    <select id="person1">
+                        <option value="">Select person</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="person2">To:</label>
+                    <select id="person2">
+                        <option value="">Select person</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="findPath()">Find Connection Path</button>
+            </div>
+            <div id="pathResult" class="path-result"></div>
+        </div>
+
+        <div class="info-box">
+            <h3>Instructions</h3>
+            <ol>
+                <li>Add people to the network or load the sample network</li>
+                <li>Click on a person to select them and create friendships</li>
+                <li>Click another person to create a friendship connection</li>
+                <li>Select a person to see friend recommendations (friends of friends)</li>
+                <li>Use the path finder to see connection chains between any two people</li>
+            </ol>
+        </div>
+
+        <div class="info-box">
+            <h3>Algorithm Comparison</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <h4>BFS (Breadth-First Search)</h4>
+                    <ul>
+                        <li><strong>Strategy:</strong> Explores level by level</li>
+                        <li><strong>Finds:</strong> Shortest path (by hops)</li>
+                        <li><strong>Use Case:</strong> Degree of separation</li>
+                        <li><strong>Time:</strong> O(V + E)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>DFS (Depth-First Search)</h4>
+                    <ul>
+                        <li><strong>Strategy:</strong> Explores as deep as possible</li>
+                        <li><strong>Finds:</strong> Any path (not necessarily shortest)</li>
+                        <li><strong>Use Case:</strong> Exploring all connections</li>
+                        <li><strong>Time:</strong> O(V + E)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts/friend-recommendations.js"></script>
+</body>
+</html>
